@@ -17,5 +17,8 @@ In imperative languages, the easiest way of reusing a specific logic is to simpl
 In object oriented languages, functionality and state information that are changed by these functions are enclosed in objects. Every time you create a new instance of this object, you can reuse its functionality.  
 Aside of this, there are more advanced concepts for reusing object implementations, one fundamental concept that languages like C# use is called *Inheritance*:
 ### Inheritance ###
-When using inheritance as a concept for code reuse, you place your frequently used code in a base class and other classes can now inherit from it and reuse the implementation it provides. This way is generally useful to describe "is a" relations between a base class and its subclass. 
+When using inheritance as a concept for code reuse, you place your frequently used code in a base class and other classes can now inherit from it and reuse the base implementation or override it with a custom implementation. This way is generally useful to describe "is a" relations between a base class and its subclass as you can see in the following UML diagram:    
+Both, a cat and a dog *are* animals and therefore inherit the basic skills like eating that any animal has. Beside that, they also provide some special skills that are unique to them (like barking).    
+Now let's look at a more complex example: Assume we have two types of cars, one with an electrical engine and the other one with a conventional combustion engine, although they provide the same interface, there implementation will be quite different:
+
 
