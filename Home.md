@@ -5,11 +5,9 @@ The extension does not use any new language constructs or special keywords, inst
 
 Please check out the following sections for more information:
 
-What are mixins - a short overview
+[Mixins - An Overview](https://github.com/pgenfer/mixinSharp/wiki/Mixins---An-Overview)
 
-Installation instruction
-
-Using mixinSharp - First steps
+[Tutorial] (https://github.com/pgenfer/mixinSharp/wiki/Tutorial)
 
 [Examples](https://github.com/pgenfer/mixinSharp/wiki/Examples)
 
