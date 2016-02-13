@@ -11,7 +11,7 @@ Installation instruction
 
 Using mixinSharp - First steps
 
-Examples
+[Examples](https://github.com/pgenfer/mixinSharp/wiki/Examples)
 
 mixinSharp - in detail
 
