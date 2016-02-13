@@ -35,3 +35,5 @@ A mixin that encapsulates this functionality could be look like this:
     ```
 Note the additional ```IIdentifier``` interface which is needed by the ```Equals``` method to access the ```Id``` property.  
 The child class that includes the mixin should also derive from the same interface (the implementation is already provided by the mixin) so that the equality operation can also work on the child class. 
+
+- **Collections**
