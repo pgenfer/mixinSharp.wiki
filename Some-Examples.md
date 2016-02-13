@@ -11,4 +11,6 @@ This naming behavior could be implemented in a mixin:
     	public string Name {get;set;}
     	public override string ToString() => Name;
     }
-    ```
+    ```  
+    Overriding the ```ToString``` method in the mixin will show the Name of the object in the debugger and also when it is printed to the console.  
+Every object that includes this mixin will have this functionality for free now.
