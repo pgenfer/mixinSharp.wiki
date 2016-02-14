@@ -30,9 +30,16 @@ Our child class should have a field pointing to our mixin class. How you are goi
 
 ##Including the mixin##
 Now comes the interesting part, we are going to include our mixin in the child class:  
-Simply right click on the ```_name``` field in your ```Person``` class, a context menu should appear. Choose the *Quick Action* menu point to get a list of all available refactorings. One of the first entries should be:  
-*Include mixin: _name*  
+Simply right click on the ```_name``` field in your ```Person``` class, a context menu should appear.  
+![Quick action](https://github.com/pgenfer/mixinSharp/blob/master/images/quick_action.png)  
+
+Choose the *Quick Actions* menu point to get a list of all available refactorings. One of the first entries should be:   
+ 
+*Include mixin: _name*    
+
 The preview window will show us the resulting code when applying our refactoring:  
+![Include mixin](https://github.com/pgenfer/mixinSharp/blob/master/images/mixin_preview.png)  
+  
 The properties and methods will be added to our child class and they will be delegated to our mixin instance. Let's execute the refactoring step to see the final result in code:
 ```csharp
 public class Person
