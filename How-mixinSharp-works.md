@@ -50,6 +50,7 @@ public class ItemList
 ```
 mixinSharp recognizes that the types namespace is already included by the using statement and would therefore only generate the shorter typename:
 ```csharp
+using System.Collections.Generic;
 public class Invoice
 {
    private ItemList _items = new ItemList();
