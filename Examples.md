@@ -42,7 +42,7 @@ Let's look at an exmaple implementation:
     ```csharp
    public class Company
    {
-   	public List<Employee> Employees{get;set;}
+       public List<Employee> Employees{get;set;}
    }
    ```
    As you can see, a ```Company``` can have several employees and this circumstance is represented by a list.  
@@ -56,9 +56,9 @@ Let's look at an exmaple implementation:
     ```csharp
     public class PersonnelMixin
     {
-	private List<Employee> _employees = new List<Employee>();
-	public void Hire(Employee newEmployee) { /* put hiring logic here */}
-	public IEnumerable<Employee> Workers => _employees;
+        private List<Employee> _employees = new List<Employee>();
+        public void Hire(Employee newEmployee) { /* put hiring logic here */}
+        public IEnumerable<Employee> Workers => _employees;
     }
     ```
-The mixin contains all the logic that handles the employee management and can simply be included in any class that has a requirement for this functionality (like a company or an agency). Accessing the employees is now only available through the interface that is defined by the mixin.
+The mixin contains all the logic that handles the employee management and can simply be included in any class that has a requirement for this functionality (like a company or an agency). Accessing the employees is now only available through the interface that is defined by the mixin, so all invariants can be checked by the mixins implementation.
