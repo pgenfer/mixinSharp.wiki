@@ -8,8 +8,8 @@ You have to restart Visual Studio after the installation to make the extension a
 
 ## Project setup ##
 Create a normal Visual Studio project (a console application or a class library) and add to classes to the project.  
-The first class should be our mixin, that is the class with the source code we want to reuse and include in other classes. We will choose one mixin class from the [examples](https://github.com/pgenfer/mixinSharp/wiki/Examples):  
-´´´csharp
+The first class should be our mixin, that is the class with the source code we want to reuse and include in other classes. We will choose one mixin class from our [examples](https://github.com/pgenfer/mixinSharp/wiki/Examples):  
+```csharp  
 public class NameMixin
 {
 	// the name property that should be reused
@@ -19,11 +19,11 @@ public class NameMixin
 }
 ´´´  
 The second class will be child class, that is the class that will reuse the functionality of your mixin. In a real world application, that could be any of your domain classes or even a mixin class itself that reuses functionality of another mixin.
-´´´csharp
+```csharp
 public class Person
 {
 	// a field that points to an instance of our mixin class
         private NameMixin _name = new NameMixin();
 }
-´´´  
+```  
 Our child class should have a field pointing to our mixin class. How you are going to initialize your mixin reference is up to you, in the example we simple create the instance through its constructor, but in a real world scenario you would rather use some sort of dependency injection to create your mixin instance.
