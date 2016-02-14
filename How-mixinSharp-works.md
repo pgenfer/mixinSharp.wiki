@@ -20,7 +20,7 @@ When the mixin code is generated, mixinSharp always tries its best to create com
 ```csharp
 public class ItemList
 {
-   // the type IEnumerable<T> must be defined with its full qualified name
+   // the type IEnumerable<T> must be defined with its fully qualified name
    public System.Collections.Generic.IEnumerable<Item> Items {get;set;}
 }
 ```
@@ -29,7 +29,7 @@ A class including this mixin would contain the following code after the generati
 public class Invoice
 {
    private ItemList _items = new ItemList();
-   // full qualified name will also be generated
+   // fully qualified name will also be generated
    public System.Collections.Generic.IEnumerable<Item> Items
    {
        get { return _items.Items; }
@@ -44,7 +44,7 @@ Now let's assume that we've already defined a using declaration in our child cla
 using System.Collections.Generic;
 public class ItemList
 {
-   // Because of the using statement, we don't need the full qualified name anymore.
+   // Because of the using statement, we don't need the fully qualified name anymore.
    public IEnumerable<Item> Items {get;set;}
 }
 ```
