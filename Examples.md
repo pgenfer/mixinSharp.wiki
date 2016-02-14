@@ -37,3 +37,16 @@ Note the additional ```IIdentifier``` interface which is needed by the ```Equals
 The child class that includes the mixin should also derive from the same interface (the implementation is already provided by the mixin) so that the equality operation can also work on the child class. 
 
 - **Collections**
+Very often, lists or collections are used to model the relations between different objects.  
+Let's look at an exmaple implementation:
+    ```csharp
+   public class Company
+   {
+   	public List<Employee> Employees{get;set;}
+   }
+   ```
+   As you can see, a ```Company``` can have several employees and this circumstance is represented by a list.  
+   While this approach is easy to implement, it has some serious drawbacks:
+    * The complete list interface is accessible from outside, that means every caller can count, add, sort or even remove employees from the company, no matter if this makes sense at all.
+    * No invariants can be checked 
+    Your domain logic might need some validation checks to ensure that no invariants are violated, but if anybody can edit the employees list of the company, there is no way to ensure that these invariants are kept.
