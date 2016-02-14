@@ -17,13 +17,36 @@ public class NameMixin
 	// some additional logic that should also be included in any other class
 	public override string ToString() => Name;
 }
-´´´  
-The second class will be child class, that is the class that will reuse the functionality of your mixin. In a real world application, that could be any of your domain classes or even a mixin class itself that reuses functionality of another mixin.
+```  
+The second class will be our child class, it will reuse the functionality of your mixin. In a real world application, this could be any of your domain classes or even another mixin class itself.
 ```csharp
 public class Person
 {
-	// a field that points to an instance of our mixin class
-        private NameMixin _name = new NameMixin();
+     // a field that points to an instance of our mixin class
+     private NameMixin _name = new NameMixin();
 }
 ```  
 Our child class should have a field pointing to our mixin class. How you are going to initialize your mixin reference is up to you, in the example we simple create the instance through its constructor, but in a real world scenario you would rather use some sort of dependency injection to create your mixin instance.
+
+##Including the mixin##
+Now comes the interesting part, we are going to include our mixin in the child class:  
+Simply right click on the ```_name``` field in your ```Person``` class, a context menu should appear. Choose the *Quick Action* menu point to get a list of all available refactorings. One of the first entries should be:  
+*Include mixin: _name*  
+The preview window will show us the resulting code when applying our refactoring:  
+The properties and methods will be added to our child class and they will be delegated to our mixin instance. Let's execute the refactoring step to see the final result in code:
+```csharp
+public class Person
+{
+        private NameMixin _name = new NameMixin();
+
+        public string Name
+        {
+            get { return _name.Name; }
+            set { _name.Name = value; }
+        }
+
+        public override string ToString() => _name.ToString();
+}
+```  
+  
+Voila! You just included your first mixin class in a child class. Happy coding!
