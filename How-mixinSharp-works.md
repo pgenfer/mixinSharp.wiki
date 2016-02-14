@@ -1,7 +1,7 @@
 #General#
 By default, mixinSharp will read all public, non static properties and methods from the mixin class and will include them in the child class. This means that a member with the same signature will be added to the childs class declaration, but the implementation of this member will simply delegate the call to the mixins reference.
 ```csharp
-public class Child
+public class ChildClass
 {
    // the reference to the mixin class
    private Mixin _referenceToMixin;
