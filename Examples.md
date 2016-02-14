@@ -47,6 +47,16 @@ Let's look at an exmaple implementation:
    ```
    As you can see, a ```Company``` can have several employees and this circumstance is represented by a list.  
    While this approach is easy to implement, it has some serious drawbacks:
-    * The complete list interface is accessible from outside, that means every caller can count, add, sort or even remove employees from the company, no matter if this makes sense at all.
+    * The complete list interface is publicly accessible, that means every caller can count, add, sort or even remove employees from the company, no matter if this would make sense at all.
     * No invariants can be checked 
-    Your domain logic might need some validation checks to ensure that no invariants are violated, but if anybody can edit the employees list of the company, there is no way to ensure that these invariants are kept.
+    Your domain logic might need some validation checks to ensure that no invariants are violated, but if anybody can edit the employees list, there is no way to ensure that these invariants are kept.  
+    Once again, a mixin could help here to encapsulate the necessary functionality:
+    ```csharp
+    public class PersonnelMixin
+    {
+	private List<Employee> _employees = new List<Employee>();
+	public void Hire(Employee newEmployee) { /* put hiring logic here */}
+	public IEnumerable<Employee> Workers => _employees;
+    }
+    ```
+The mixin contains all the logic that handles the employee management and can simply be included in any class that has a requirement for this functionality (like a company or an agency). Accessing the employees is now only available through the interface that is defined by the mixin.
