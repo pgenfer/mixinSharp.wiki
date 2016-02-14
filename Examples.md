@@ -51,7 +51,7 @@ Let's look at an exmaple implementation:
     * No invariants can be checked 
     Your domain logic might need some validation checks to ensure that no invariants are violated, but if anybody can edit the employees list, there is no way to ensure that these invariants are kept.  
 
-Once again, a mixin could help here to encapsulate the necessary functionality:  
+    Once again, a mixin could help here to encapsulate the necessary functionality:  
 
     ```csharp
     public class PersonnelMixin
