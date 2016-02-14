@@ -9,11 +9,7 @@ Please check out the following sections for more information:
 
 [Tutorial] (https://github.com/pgenfer/mixinSharp/wiki/Tutorial)
 
+[How mixinSharp works] (https://github.com/pgenfer/mixinSharp/wiki/How-mixinSharp-works)
+
 [Examples](https://github.com/pgenfer/mixinSharp/wiki/Examples)
 
-mixinSharp - in detail
-
-Roadmap
-
-Links
-        Using Extension methods 
