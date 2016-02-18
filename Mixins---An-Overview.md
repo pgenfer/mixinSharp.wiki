@@ -30,5 +30,7 @@ As we have seen, inheritance works best if we have a **is a** relation between t
 We could say, our car *has* an engine, or also: Our car is *composed* of an engine (and other parts), which leads us to the concept of [Composition](https://en.wikipedia.org/wiki/Object_composition):  
   
 ![Composition](https://github.com/pgenfer/mixinSharp/blob/master/images/car_composition.png)  
-Instead of putting the engine functionality directly in the car class, we instead separate it into its own class (```Engine```) and let the car instance reference it. Now every class has only the functionality that is directly related to its type.
+Instead of putting the engine functionality directly in the car class, we instead separate it into its own class (```Engine```) and let the car instance reference it. Now every class has only the functionality that is directly related to its type.  
+Defining different engines is still possible by simply deriving from the engine class:  
+![car composition engine inheritance](https://github.com/pgenfer/mixinSharp/blob/master/images/car_composition_engine_inheritance.png)
 
