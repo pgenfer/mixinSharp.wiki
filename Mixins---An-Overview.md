@@ -26,5 +26,9 @@ The problem will get worse if we would have to add new engine types (like fuel c
 How could we solve these issues?
 
 ##Composition
-As we have seen, inheritance works best if we have a **is a** relation between types but it falls short if we have to model relations that could better be described as **has a**. We could say, our car *has* an engine, or also: Our car is *composed* of an engine (and other parts). 
+As we have seen, inheritance works best if we have a **is a** relation between types but it falls short if we have to model relations that could better be described as **has a**.  
+We could say, our car *has* an engine, or also: Our car is *composed* of an engine (and other parts), which leads us to the concept of [Composition](https://en.wikipedia.org/wiki/Object_composition):  
+  
+![Composition](https://github.com/pgenfer/mixinSharp/blob/master/images/car_composition.png)  
+Instead of putting the engine functionality directly in the car class, we instead separate it into its own class (```Engine```) and let the car instance reference it. Now every class has only the functionality that is directly related to its type.
 
