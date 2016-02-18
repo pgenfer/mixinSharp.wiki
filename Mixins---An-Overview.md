@@ -26,5 +26,5 @@ The problem will get worse if we would have to add new engine types (like fuel c
 How could we solve these issues?
 
 ##Composition
-As we have seen, inheritance works best if we have a *is a* relation between types but it falls short if we have to model relations that could better be described as *has a*. We could say, our car *has* an engine, or also: Our car is *composed* of an engine (and other parts). 
+As we have seen, inheritance works best if we have a **is a** relation between types but it falls short if we have to model relations that could better be described as **has a**. We could say, our car *has* an engine, or also: Our car is *composed* of an engine (and other parts). 
 
