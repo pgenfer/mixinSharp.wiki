@@ -5,7 +5,17 @@ Reducing the overall code base by restructuring and reusing parts of the code ca
 A fundamental concept for code reuse is already integrated in most object oriented languages: *inheritance*  
 The C# language uses a special form of inheritance, [single implementation inheritance](https://msdn.microsoft.com/en-us/library/84eaw35x.aspx), let's have a look at this technique in more detail:  
 ##Inheritance
-When using implementation inheritance, you put the frequently used code in a base class and derived classes can reuse this code by inheriting the functionality from the base class. If necessary, the derived classes can override the base code or add additional functionality  
+When using implementation inheritance, you put the frequently used code in a base class and derived classes can reuse this code by inheriting the functionality from the base class. If necessary, the derived classes can override the base code or add additional functionality:    
+![Single inheritance](https://github.com/pgenfer/mixinSharp/blob/master/images/animal.png)    
+As we see here, cats and dogs have all the skills a common animal has, and also have some unique skills. To describe this relation, we would say: Cats and dogs **are** animals.  
+  
+ 
+In most cases, this concept works quite well, but there are some drawbacks if we try to use this method to describe situations that are not based on a clear "is a" relation:    
+Let's assume we have to model two types of cars that use different engines:    
+![Car inheritance](https://github.com/pgenfer/mixinSharp/blob/master/images/car_inheritance.png)  
+The common functionality is placed in the base class, and every derived class has its engine specific code, so far so good.  
+Now let's go one step further and say, we don't only want to model cars, but also boats, and they should also have different engines:  
+![Car and boat inheritance](https://github.com/pgenfer/mixinSharp/blob/master/images/boat_inheritance.png)
   
 
 
