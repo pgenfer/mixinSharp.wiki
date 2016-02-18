@@ -22,10 +22,9 @@ To solve this, we could reorganize our inheritance structure and put the engine 
 ![Vehicle base class inheritance](https://github.com/pgenfer/mixinSharp/blob/master/images/vehicle_inheritance.png)  
 Hmmm, but that did not work that well: While our specific engine code is not duplicated anymore, the boat or car specific code has to be duplicated now because there is no base class for them anymore!  
   
-The problem will get worse if we would have to add new engine types (like fuel cells) or vehicles (planes for example) to our domain model, and what would we do if someone suddenly wants to change the engine of his car from a gasonline to an electrical one?  
-In that case we would have to create a completly new object instance of a different type.
+The problem will get worse if we would have to add new engine types (like fuel cells) or vehicles (planes for example) to our domain model, and what would we do if someone suddenly wants to change the engine of his car from a gasonline to an electrical one? In that case we would have to throw away his old car instance and create a complete new car of a different type.  
+How could we solve these issues?
 
 ##Composition
-  
-
+As we have seen, inheritance works best if we have a *is a* relation between types but it falls short if we have to model relations that could better be described as *has a*. We could say, our car *has* an engine, or also: Our car is *composed* of an engine (and other parts). 
 
