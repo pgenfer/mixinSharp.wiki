@@ -20,7 +20,12 @@ Now let's go one step further and say, we don't only want to model cars, but als
 Wow, something strange has happened: While our car or boat specific code appears only at one place in the base class, the engine specific code (to keep it simple, we assume that engines in cars and boats work the same way) suddenly has to be duplicated for every combination of vehicle and engine type.  
 To solve this, we could reorganize our inheritance structure and put the engine code in a base class instead:  
 ![Vehicle base class inheritance](https://github.com/pgenfer/mixinSharp/blob/master/images/vehicle_inheritance.png)  
-Hmmm, but that did not work that well: While our specific engine code is not duplicated anymore, the boat or car specific code has to be duplicated now because there is no base class for them anymore!
+Hmmm, but that did not work that well: While our specific engine code is not duplicated anymore, the boat or car specific code has to be duplicated now because there is no base class for them anymore!  
+  
+The problem will get worse if we would have to add new engine types (like fuel cells) or vehicles (planes for example) to our domain model, and what would we do if someone suddenly wants to change the engine of his car from a gasonline to an electrical one?  
+In that case we would have to create a completly new object instance of a different type.
+
+##Composition
   
 
 
