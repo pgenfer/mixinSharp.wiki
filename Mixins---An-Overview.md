@@ -14,8 +14,13 @@ In most cases, this concept works quite well, but there are some drawbacks if we
 Let's assume we have to model two types of cars that use different engines:    
 ![Car inheritance](https://github.com/pgenfer/mixinSharp/blob/master/images/car_inheritance.png)  
 The common functionality is placed in the base class, and every derived class has its engine specific code, so far so good.  
+  
 Now let's go one step further and say, we don't only want to model cars, but also boats, and they should also have different engines:  
-![Car and boat inheritance](https://github.com/pgenfer/mixinSharp/blob/master/images/boat_inheritance.png)
+![Car and boat inheritance](https://github.com/pgenfer/mixinSharp/blob/master/images/boat_inheritance.png)  
+Wow, something strange has happened: While our car or boat specific code appears only at one place in the base class, the engine specific code (to keep it simple, we assume that engines in cars and boats work the same way) suddenly has to be duplicated for every combination of vehicle and engine type.  
+To solve this, we could reorganize our inheritance structure and put the engine code in a base class instead:  
+![Vehicle base class inheritance](https://github.com/pgenfer/mixinSharp/blob/master/images/vehicle_inheritance.png)  
+Hmmm, but that did not work that well: While our specific engine code is not duplicated anymore, the boat or car specific code has to be duplicated now because there is no base class for them anymore!
   
 
 
