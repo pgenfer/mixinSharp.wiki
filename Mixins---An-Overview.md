@@ -32,5 +32,12 @@ We could say, our car *has* an engine, or also: Our car is *composed* of an engi
 ![Composition](https://github.com/pgenfer/mixinSharp/blob/master/images/car_composition.png)  
 Instead of putting the engine functionality directly in the car class, we instead separate it into its own class (```Engine```) and let the car instance reference it. Now every class has only the functionality that is directly related to its type.  
 Defining different engines is still possible by simply deriving from the engine class:  
-![car composition engine inheritance](https://github.com/pgenfer/mixinSharp/blob/master/images/car_composition_engine_inheritance.png)
+![car composition engine inheritance](https://github.com/pgenfer/mixinSharp/blob/master/images/car_composition_engine_inheritance.png)  
+  
+Compared to our inheritance example, we already have an advantage:  
+We could change the engine of a car now by simply changing the cars engine reference, there is no need to destroy and create a complete new car anymore.  
+  
+Now let's see how our new concept can handle additional vehicle types:  
+![car and boat composition](https://github.com/pgenfer/mixinSharp/blob/master/images/car_boat_composition_engine_inheritance.png)  
+Looks good, we have the same functionality as we used to have in our previous example but there is no need to duplicate any code, and our domain even scales much better in case we want to add new vehicle or engine types.
 
