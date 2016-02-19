@@ -54,5 +54,9 @@ If we would add more components to our car class, interaction would become more 
 So to get the best results, we must combine composition with another technique, called *delegation*.
 
 ##Delegation##
-To avoid this method chaining we already mentioned, we need to extend our car class with some so called *wrapper* methods.  In the simplest case, these methods simply forward the call to our internal object. So there is no need to access the internal object from outside any more.
+To avoid this method chaining we already mentioned, we need to extend our car class with some so called *wrapper* methods.  
+In the simplest case, these methods simply forward the call to our internal object. So there is no need to access the internal object from outside any more.  
 In that way, our class is becoming a [Facade](https://en.wikipedia.org/wiki/Facade_pattern) because it now controls all interaction with the internal objects (and if necessary, also the interaction between these objects).  
+![facade pattern](https://github.com/pgenfer/mixinSharp/blob/master/images/facade.png)
+
+As you can see from the picture, the references to our internal objects are private now, but the necessary methods are available in the public interface of the car and will be forwarded to the internal objects.
