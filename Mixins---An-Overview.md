@@ -45,8 +45,14 @@ While compositions can often lead to a clearer architecture than single inherita
 In our example, if we want to start our car, we have to access our engine through the car by making the following call:
 ``` car.Engine.StartEngine() ```  
 This process is called *method chaining* (although in our concrete example, we are chaining a property and a method) because we access one method through another, and exactly here are some problems:
-- Implementation details are revealed
+- **Implementation details are revealed**
 Normally, our objects should enclose any implementation logic and the caller should not have to bother with them. By providing public access to our compositions the caller gets access to our implementation details.
-- It is a bad abstraction of the real world
+- **It is a bad abstraction of the real world**
 In the real world, you start a car by using your ignition key (or pressing a button), but normally you don't have to open the hood and interact directly with the engine. In the real world, this car - engine composition is hidden.
 
+If we would add more components to our car class, interaction would become more and more complicated (as many of these components could also interact with each other).  
+So to get the best results, we must combine composition with another technique, called *delegation*.
+
+##Delegation##
+To avoid this method chaining we already mentioned, we need to extend our car class with some so called *wrapper* methods.  In the simplest case, these methods simply forward the call to our internal object. So there is no need to access the internal object from outside any more.
+In that way, our class is becoming a [Facade](https://en.wikipedia.org/wiki/Facade_pattern) because it now controls all interaction with the internal objects (and if necessary, also the interaction between these objects).  
