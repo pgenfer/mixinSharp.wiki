@@ -66,7 +66,8 @@ public class Invoice
 As already mentioned, whenever a method is defined in a mixin and also in its child class or one of its base classes, mixinSharp will not auto generate a forwarding method for the mixin method.  
   
 But this rule has one exception:  
-If the mixin overrides a method of ``` System.Object ``` and neither the child nor any of its base classes (except ``` System.Object ``` ) also override this method, mixinSharp will generate a forwarding method for it. 
+If the mixin overrides a method of ``` System.Object ``` and neither the child nor any of its base classes (except ``` System.Object ``` ) also override this method, mixinSharp will generate a forwarding method for it.  
+  
 Well, actually that sounds much more complicated than it really is and by looking at an example, it will be much clearer soon.  
   
 Let's take our well-known ``` NameMixin ``` class:  
