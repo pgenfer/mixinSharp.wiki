@@ -76,7 +76,7 @@ It would be nice to have something language support like the following:
 public class Car
 {
     // would be nice to have:
-    public mixin Engine
+    public mixin Engine;
 }
 ```
 and the compiler would automatically resolve our ``` mixin ``` keyword and create the required code.  
@@ -85,7 +85,7 @@ But unfortunately, we have to implement the delegation code on our own:
 public class Car
 {
     private Engine _engine;
-    
+    // delegation code must be added manually.
     public void Start() => _engine.Start();
 }
 ```
