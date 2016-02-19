@@ -69,3 +69,23 @@ By combining the last two concepts, **Composition** and **Delegation**, we have 
   If necessary, additional code could be added before or after the forwarding call, or methods could even be removed from the public interface (if some functionality of the mixin should not be available from outside).
 
 #Support in C# #
+Although mixins are a very useful concept, there are some practical problems when it's going to the implementation stage:  
+While the C# language has native language support for composition (I can simply create a field and let it point to an instance of another type), the language itself does not have any support for delegation, that means any forwarding code must be manually implemented.  
+It would be nice to have something language support like the following:
+```csharp
+public class Car
+{
+    // would be nice to have:
+    public mixin Engine
+}
+```
+and the compiler would automatically resolve our ``` mixin ``` keyword and create the required code.  
+But unfortunately, we have to implement the delegation code on our own:
+```csharp
+public class Car
+{
+    private Engine _engine;
+    
+    public void Start() => _engine.Start();
+}
+```
