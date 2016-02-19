@@ -55,8 +55,14 @@ So to get the best results, we must combine composition with another technique, 
 
 ##Delegation##
 To avoid this method chaining we already mentioned, we need to extend our car class with some so called *wrapper* methods.  
-In the simplest case, these methods simply forward the call to our internal object. So there is no need to access the internal object from outside any more.  
+In the simplest case, these methods simply forward the calls to our internal objects. 
 In that way, our class is becoming a [Facade](https://en.wikipedia.org/wiki/Facade_pattern) because it now controls all interaction with the internal objects (and if necessary, also the interaction between these objects).  
 ![facade pattern](https://github.com/pgenfer/mixinSharp/blob/master/images/facade.png)
 
-As you can see from the picture, the references to our internal objects are private now, but the necessary methods are available in the public interface of the car and will be forwarded to the internal objects.
+As you can see from the picture, the references to our internal objects are private now, but the necessary methods are available in the public interface of the car and will be forwarded to the internal objects.  
+But the caller does not need to know from which objects our car is composed.
+
+#Mixins#
+By combining the last two concepts, **Composition** and **Delegation**, we have the basic functionality of mixins:
+- They provide code reuse by *including* them into other objects.
+- They h
