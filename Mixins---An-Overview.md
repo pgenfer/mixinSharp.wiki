@@ -64,7 +64,7 @@ But the caller does not need to know from which objects our car is composed.
 
 #Mixins#
 By combining the last two concepts, **Composition** and **Delegation**, we have the basic functionality of mixins:
-- They provide code reuse by *including* them into other objects.
-- They child class where the mixins are included provide the same interface as the mixin, but all methods are forwarded from the child to the mixin, in that way, implementation details are hidden.
+- They provide code reuse by *including* them into other objects. This has the advantage that the other objects can still have the base classes they need and the coupling is quite low, since you could change the mixin instance at runtime.
+- They child class where the mixins are included provide the same interface as the mixin, but all methods are forwarded from the child to the mixin, in that way, implementation details are hidden. If necessary, additional code could be added before or after the forwarding call, or if necessary, methods could be removed from the public interface (if some functionality of the mixin should not be used from outside).
 
 #Support in C# #
