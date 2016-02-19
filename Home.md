@@ -13,5 +13,5 @@ Please check out the following sections for more information:
 
 [Examples](https://github.com/pgenfer/mixinSharp/wiki/Examples)
 
-[Further Ideas] (https://github.com/pgenfer/mixinSharp/wiki/Further-ideas)
+[Further ideas] (https://github.com/pgenfer/mixinSharp/wiki/Further-ideas)
 
