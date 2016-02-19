@@ -39,5 +39,9 @@ We could change the engine of a car now by simply changing the cars engine refer
   
 Now let's see how our new concept can handle additional vehicle types:  
 ![car and boat composition](https://github.com/pgenfer/mixinSharp/blob/master/images/car_boat_composition_engine_inheritance.png)  
-Looks good, we have the same functionality as we used to have in our previous example but there is no need to duplicate any code, and our domain even scales much better in case we want to add new vehicle or engine types.
+Looks good, we have the same functionality as we used to have in our previous example but there is no need to duplicate any code, and our domain even scales much better in case we want to add new vehicle or engine types.    
+
+While compositions can often lead to a clearer architecture than single inheritance would do, they have one drawback:  
+In our example, if we want to start our car, we have to access our engine through the car by making the following call:
+```car.Engine.StartEngine()```  
 
