@@ -43,5 +43,10 @@ Looks good, we have the same functionality as we used to have in our previous ex
 
 While compositions can often lead to a clearer architecture than single inheritance would do, they have one drawback:  
 In our example, if we want to start our car, we have to access our engine through the car by making the following call:
-```car.Engine.StartEngine()```  
+``` car.Engine.StartEngine() ```  
+This process is called *method chaining* (although in our concrete example, we are chaining a property and a method) because we access one method through another, and exactly here are some problems:
+- Implementation details are revealed
+Normally, our objects should enclose any implementation logic and the caller should not have to bother with them. By providing public access to our compositions the caller gets access to our implementation details.
+- It is a bad abstraction of the real world
+In the real world, you start a car by using your ignition key (or pressing a button), but normally you don't have to open the hood and interact directly with the engine. In the real world, this car - engine composition is hidden.
 
