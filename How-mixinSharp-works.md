@@ -62,3 +62,35 @@ public class Invoice
    }
 }
 ```
+##Overriding Object methods in mixins##
+As already mentioned, whenever a method defined in the mixin and is also defined in the child class or one of its base classes, mixinSharp will not auto generate a forwarding method for the mixin method.  
+But this rule has one exception:  
+If the mixin defines a method and a method with the same signature is only defined in ``` System.Object ``` (which is also the base class of all reference types) the forwarding code will still be generated in the child class...  
+Well, actually that sounds much more complicated than it really is and by looking at an example, it will be much clearer soon.  
+Let's take our well-known ``` NameMixin ``` class:  
+```csharp
+public class NameMixin
+{
+  	public string Name {get;set;}
+    	public override string ToString() => Name;
+}
+```  
+As we see, it overrides the ``` ToString ``` method that is originally located in ``` System.Object ```.  
+If we now include this mixin in a child class, the result will look like this:
+
+```csharp
+public class Person
+{
+  private NameMixin _name = new NameMixin();
+  public string Name
+  {
+    get { return _name.Name; }
+    set { _name.Name = value; }
+  }
+
+  public override string ToString() => _name.ToString();
+}
+```
+Normally, the ``` ToString ``` method would not be generated because it is already implemented by a base class of ``` Person ``` (namely by ``` System.Object ``` ), but mixinSharp still generates the forwarding method.  
+If you think about it, it makes sense, because otherwise you would not be able to override any method of ``` System.Object ``` in your mixin.  
+The same applies to any other method in ``` System.Object ``` , please refer to the [Examples](https://github.com/pgenfer/mixinSharp/wiki/Examples) section to see how this concept can be used for other mixins.
