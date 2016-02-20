@@ -92,4 +92,7 @@ public class Car
 
 mixinSharp tries to close this gap a bit by autogenerating the required code for you whenever you want to forward any method calls to a composition object within your class.    
 
-Please take a look at the [Tutorial](https://github.com/pgenfer/mixinSharp/wiki/Tutorial) section to find out more about how you can use mixinSharp in your development.
+Please take a look at the [Tutorial](https://github.com/pgenfer/mixinSharp/wiki/Tutorial) section to find out more about how you can use mixinSharp in your development.  
+  
+  
+All uml diagrams on this page were created with [yuml.me](http://yuml.me/)
