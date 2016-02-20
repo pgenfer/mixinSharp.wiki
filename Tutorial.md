@@ -7,7 +7,7 @@ You have to restart Visual Studio after the installation to make the extension a
 
 
 ## Project setup ##
-Create a normal Visual Studio project (a console application or a class library) and add to classes to the project.  
+Create a normal Visual Studio project (a console application or a class library) and add two classes to the project.  
 The first class should be our mixin, that is the class with the source code we want to reuse and include in other classes. We will choose one mixin class from our [examples](https://github.com/pgenfer/mixinSharp/wiki/Examples):  
 ```csharp  
 public class NameMixin
