@@ -13,5 +13,7 @@ Please check out the following sections for more information:
 
 [Examples](https://github.com/pgenfer/mixinSharp/wiki/Examples)
 
+[Options](https://github.com/pgenfer/mixinSharp/wiki/Options)
+
 [Further ideas] (https://github.com/pgenfer/mixinSharp/wiki/Further-ideas)
 
