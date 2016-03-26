@@ -1,0 +1,1 @@
+The functionality of mixinSharp can be adjusted through the options dialog.
