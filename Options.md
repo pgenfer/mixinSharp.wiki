@@ -39,7 +39,7 @@ public class Person
    #endregion
 }
 ```  
-A ```#region``` directive will be created for every mixin that is included in the class. By default, the regions name will be the name of the mixins fielddeclaration.
+A ```#region``` directive will be created for every mixin that is included in the class. the region text will contain of the keyword *mixin* followed by the name of the mixins fielddeclaration.
 
 *Note: Some words about regions*  
 The use of regions in code is quite controversal, supporters argue that regions can give the code a better structure and hide unnecessary parts of the code, others say that every code that needs to be hidden is bad code and a good starting point for refactoring. (If you like, you can follow the discussion [here](http://programmers.stackexchange.com/questions/53086/are-regions-an-antipattern-or-code-smell) or [here](http://blog.codinghorror.com/the-problem-with-code-folding/)).  
