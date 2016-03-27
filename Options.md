@@ -1,13 +1,12 @@
-# Options #
 Some settings of mixinSharp can be customed via the Options dialog.  
-You can reach the dialog via the *Tools - Options* menu.  
+You can reach the dialog via the *Tools - Options* menu in Visual Studio.  
   
 There should be an entry for mixinSharp in the left navigation list:  
   
   
 ![Options dialog](https://github.com/pgenfer/mixinSharp/blob/master/images/options.png)  
 
-The available options have the following effects:  
+The following options are available:  
 
 ## Create region block ##
 If this option is set, all mixin members that are included in the child class will automatically be enclosed by a region directive.  
