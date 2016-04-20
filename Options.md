@@ -6,7 +6,10 @@ There should be an entry for mixinSharp in the left navigation list:
   
 ![Options dialog](https://github.com/pgenfer/mixinSharp/blob/master/images/options.png)  
 
-The following options are available:  
+Please check the following entries for further details:
 
-## Create region block ##
+[Create region blocks](https://github.com/pgenfer/mixinSharp/wiki/Create-Region-Blocks)
 
+[Add documentation to forwarding methods](https://github.com/pgenfer/mixinSharp/wiki/Add-Documentation-To-Forwarding-Methods)
+
+[Initialize mixin instance via constructor injection](https://github.com/pgenfer/mixinSharp/wiki/Initialize-Mixin-Instance-Via-Constructor-Injection)
