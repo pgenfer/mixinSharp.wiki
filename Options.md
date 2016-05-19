@@ -10,6 +10,6 @@ Please check the following entries for further details:
 
 [Create region blocks](https://github.com/pgenfer/mixinSharp/wiki/Create-Region-Blocks)
 
-[Add documentation to forwarding methods](https://github.com/pgenfer/mixinSharp/wiki/Add-Documentation-To-Forwarding-Methods)
+[Add documentation when forwarding methods](https://github.com/pgenfer/mixinSharp/wiki/Add-Documentation-To-Forwarding-Members)
 
 [Initialize mixin instance via constructor injection](https://github.com/pgenfer/mixinSharp/wiki/Initialize-Mixin-Instance-Via-Constructor-Injection)
