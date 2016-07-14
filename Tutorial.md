@@ -57,3 +57,71 @@ public class Person
 ```  
   
 Voila! You just included your first mixin class in a child class. Happy coding!
+
+## Implementing an interface with a mixin##
+Since version 1.4 mixinSharp provides another feature:  
+Whenever you have a child class with an interface, you can let mixinSharp provide implementations for the interface by using a mixin.  
+Let's take the following example:
+```csharp
+public interface INamed
+{
+    string Name { get; set; }
+}
+
+public class Person : INamed
+{
+    // interface INamed should be implemented here
+}
+```
+Opening the refactoring menu over the ```INamed``` interface provides you wit the following new option:    
+
+![Implement interface with mixin](https://github.com/pgenfer/mixinSharp/blob/master/images/implement_interface.png)  
+
+After choosing the *Implement with mixin* menu entry, mixinSharp will automatically create an instance field of this interface and will implement all interface methods by forwarding them to the instance:  
+```csharp
+public class Person : INamed
+{
+    private INamed _named;
+
+    public string Name
+    {
+        get
+        {
+            return _named.Name;
+        }
+
+        set
+        {
+            _named.Name = value;
+        }
+    }
+}
+```
+*Note*: Please keep in mind that currently the instance field is not initialized automatically by mixinSharp, so you have to provide the correct initialization code.  
+But of course you could combine this feature with the [Initialize mixin via constructor injection] (https://github.com/pgenfer/mixinSharp/wiki/Initialize-Mixin-Instance-Via-Constructor-Injection) setting and let a DI container handle the initialization:  
+```csharp
+public class Person : INamed
+{
+    private INamed _named;
+
+    public string Name
+    {
+        get
+        {
+            return _named.Name;
+        }
+
+        set
+        {
+            _named.Name = value;
+        }
+    }
+
+    // mixin instance will be provided by the caller
+    public Person(INamed named = null)
+    {
+        _named = named;
+    }
+}
+```
+
