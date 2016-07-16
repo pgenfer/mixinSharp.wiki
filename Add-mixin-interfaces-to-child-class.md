@@ -35,9 +35,9 @@ public class Person
 
 Although the ```Person``` class implicitly shares the same behavior as the ```NameMixin``` class, we still cannot not used them interchangeably, because they don't implement the same interfaces.  
 mixinSharp can make this relation explicit by automatically adding all of the mixin's interfaces to the interface list of the child class.  
-If you select the option  
-*Add mixin interfaces to child class*  
-and execute the *Include mixin: ...* refactoring step, the resulting child class will have the following implementation:
+  
+
+If you select the option **Add mixin interfaces to child class** and execute the **Include mixin: ...** refactoring step, the resulting child class will have the following implementation:
 
 ```csharp
 /// AFTER mixinSharp code generation:
