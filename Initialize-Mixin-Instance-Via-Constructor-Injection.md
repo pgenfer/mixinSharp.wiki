@@ -47,34 +47,27 @@ But we still need to provide an implementation for the interface and connect thi
 ##Second step: Inject the instance via the constructor##
 
 In this step, we provide an implementation for the interface by passing it as a parameter to our child class. The child class will then wire up its mixin reference with the provided instance. This step is called Constructor Injection and luckily, mixinSharp can handle it for you.  
-If you select the option *Initialize mixin instance via constructor injection* and execute the refactoring step, mixinSharp will automatically add a constructor to the class with the required parameter:  
-```csharp
-/// BEFORE mixinSharp execution:
-/// the class has no constructor
-/// and the mixin reference is not initialized
-public class Person
-{
-    INamed _mixin;
-}
+If you select the option *Initialize mixin instance via constructor injection* and execute the refactoring step, mixinSharp will automatically add a constructor to the class with the required parameter, regarding the following rules:  
 
-/// AFTER mixinSharp execution:
-/// a constructor accepting the mixin instance as parameter
-/// was added to the class.
-/// Initialization code for the mixin reference was added to the constructor
-public class Person
-{
-    INamed _mixin;
-
-    public Person(INamed mixin = null)
-    {
-        _mixin = mixin;
-    }
-}
-``` 
-  
-
-The following rules will be applied during the code generation:
 - If the class does not have a constructor, a new constructor will be added to the class
+  ```csharp
+  /// BEFORE: class does not have a constructor:
+  public class Person
+  {
+      INamed _mixin;
+  }
+
+  /// AFTER: mixinSharp added a constructor to the class
+  /// and initialization code for the mixin reference was added to the constructor's body.
+  public class Person
+  {
+      INamed _mixin;
+      public Person(INamed mixin = null)
+      {
+         _mixin = mixin;
+      }
+  }
+  ``` 
 - If the class does already have a default constructor, a new parameter will be added to the default constructor and the initialization code will be added at the end of the existing constructor body.
   ```csharp
   /// BEFORE: class has default constructor
