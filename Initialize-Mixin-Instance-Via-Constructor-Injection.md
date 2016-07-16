@@ -95,7 +95,7 @@ The following rules will be applied during the code generation:
   }
   ```
 - If the class does already have a constructor with one or more parameters, the new parameter will be added at the end of the parameter list, also the initialization code will be added at the end of the constructor's implementation body.
-```csharp
+  ```csharp
   /// BEFORE: class has constructor with one or more parameters
   public class Person
   {
