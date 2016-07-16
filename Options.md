@@ -13,3 +13,5 @@ Please check the following entries for further details:
 [Add documentation to forwarded methods](https://github.com/pgenfer/mixinSharp/wiki/Add-Documentation-To-Forwarded-Members)
 
 [Initialize mixin instance via constructor injection](https://github.com/pgenfer/mixinSharp/wiki/Initialize-Mixin-Instance-Via-Constructor-Injection)
+
+[Add mixin interfaces to child class] (https://github.com/pgenfer/mixinSharp/wiki/Add-mixin-interfaces-to-child-class)
