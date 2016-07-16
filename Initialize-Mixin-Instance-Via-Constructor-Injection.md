@@ -58,7 +58,8 @@ If you select the option *Initialize mixin instance via constructor injection* a
   }
 
   /// AFTER: mixinSharp added a constructor to the class
-  /// and initialization code for the mixin reference was added to the constructor's body.
+  /// and initialization code for the mixin reference 
+  /// was added to the constructor's body.
   public class Person
   {
       INamed _mixin;
