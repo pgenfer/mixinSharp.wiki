@@ -10,3 +10,5 @@ Somehow the user could define the access specifier of the forwarding methods, e.
 In case a method is removed from a mixin, it will still be available in the child class and has to be removed manually. This is because mixinSharp currently cannot determine whether the method was created by the user or automatically. By checking the method implementation, it would be possible to identify a forwarding method and remove it if the original method is no longer available in the mixin.
 - [x] **add region block around forwarding code**
 The generated code that does the method forwarding could be enclosed in a region statement As regions are not everbody's cup of tea, there should be an option to turn this feature on/off.
+- [ ] **add option to avoid line breaks in property accessors**
+There is already an option to turn additional line breaks in property accessors on/off, but at the moment the option is always set to "Avoid line breaks". The options dialog could be extended to let the user choose between these two settings.
