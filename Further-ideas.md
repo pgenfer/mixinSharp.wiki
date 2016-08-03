@@ -1,7 +1,7 @@
 This page collects some ideas that could be implemented in the future.
 
 - [x] **Dependency management**  
-Currently the caller has to manage the creation and linking of the mixins on his own. To improve this, mixinSharp could automatically generate the code that is needed to wire up all mixins (e.g. via constructor injection). The user should be able to configure this behavior (e.g. through an options screen). This management could get complicated, if a class uses two or more mixins and these mixins also include each other. In that case, the wiring should be done by a separate method maybe.
+Currently the caller has to manage the creation and linking of the mixins on his own. To improve this, mixinSharp could automatically generate the code that is needed to wire up all mixins (e.g. via constructor injection). The user should be able to configure this behavior (e.g. through an options screen). ~~This management could get complicated, if a class uses two or more mixins and these mixins also include each other. In that case, the wiring should be done by a separate method maybe.~~ (This case is skipped as it is quite specific and might not happen too often).
 - [x] **include method documentation**  
 If a method or property of a mixin has additional documentation (in the form of a documentation comment), this documentation could also be added to the forwarding method.
 - [ ] **define access specifier**
