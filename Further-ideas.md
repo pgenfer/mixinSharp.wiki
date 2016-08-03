@@ -14,10 +14,10 @@ The generated code that does the method forwarding could be enclosed in a region
 There is already an option to turn additional line breaks in property accessors on/off, but at the moment the option is always set to "Avoid line breaks". The options dialog could be extended to let the user choose between these two settings.
 - [ ] ** add option to auto subscribe to mixin's events
 If events are declared in the mixin, the child class could subscribe to these events and fire them whenever the mixin fires them. It would be also good if the child class would set itself as event source instead of the mixin when republishing the event. The generated code could be implemented in the constructor of the child class, e.g.:
-```csharp
-public class ChildClass
-{
-   _mixin.PropertyChanged += (s,e) => this.PropertyChanged(this,e);
-}
-```
-Especially the ```sender``` parameter of the event could be a bit problematic: When should it be replaced? How can we determine which of the parameters is the sender if any (maybe by parameter name and type object / type of mixins seems to be a good identification criteria)
+  ```csharp
+  public class ChildClass
+  {
+     _mixin.PropertyChanged += (s,e) => this.PropertyChanged(this,e);
+  }
+  ```
+  Especially the ```sender``` parameter of the event could be a bit problematic: When should it be replaced? How can we     determine which of the parameters is the sender if any (maybe by parameter name and type object / type of mixins seems to be a good identification criteria)
