@@ -1,10 +1,10 @@
-#Some Basics
+# Some Basics
 Complex software systems often have more than a few thousands or even millions lines of code, but with every additional line, the risk of introducing errors or duplicates will also increase.
 Reducing the overall code base by restructuring and reusing parts of the code can significantly improve the quality of a software and reduce the error rate (also see the [DRY principle](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself))   
  
 A fundamental concept for code reuse is already integrated in most object oriented languages: *inheritance*  
 The C# language uses a special form of inheritance, [single implementation inheritance](https://msdn.microsoft.com/en-us/library/84eaw35x.aspx), let's have a look at this technique in more detail:  
-##Inheritance
+## Inheritance
 When using implementation inheritance, you put the frequently used code in a base class and derived classes can reuse this code by inheriting the functionality from the base class. If necessary, the derived classes can override the base code or add additional functionality:    
 ![Single inheritance](https://github.com/pgenfer/mixinSharp/blob/master/images/animal.png)    
 As we see here, cats and dogs have all the skills a common animal has, and also have some unique skills. To describe this relation, we would say: Cats and dogs **are** animals.  
@@ -25,7 +25,7 @@ Hmmm, but that did not work that well: While our specific engine code is not dup
 The problem will get worse if we would have to add new engine types (like fuel cells) or vehicles (planes for example) to our domain model, and what would we do if someone suddenly wants to change the engine of his car from a gasonline to an electrical one? In that case we would have to throw away his old car instance and create a complete new car of a different type.  
 How could we solve these issues?
 
-##Composition
+## Composition
 As we have seen, inheritance works best if we have a **is a** relation between types but it falls short if we have to model relations that could better be described as **has a**.  
 We could say, our car *has* an engine, or also: Our car is *composed* of an engine (and other parts), which leads us to the concept of [Composition](https://en.wikipedia.org/wiki/Object_composition):  
   
@@ -53,7 +53,7 @@ In the real world, you start a car by using your ignition key (or pressing a but
 If we would add more components to our car class, interaction would become more and more complicated (as many of these components could also interact with each other).  
 So to get the best results, we must combine composition with another technique, called *delegation*.
 
-##Delegation##
+## Delegation ##
 To avoid this method chaining we already mentioned, we need to extend our car class with some so called *wrapper* methods.  
 In the simplest case, these methods simply forward the calls to our internal objects. 
 In that way, our class is becoming a [Facade](https://en.wikipedia.org/wiki/Facade_pattern) because it now controls all interaction with the internal objects (and if necessary, also the interaction between these objects).  
@@ -68,7 +68,7 @@ By combining the last two concepts, **Composition** and **Delegation**, we have 
 - The child class where the mixin is included in provides the same interface as the mixin itself, but all methods are forwarded from the child to the mixin, so that implementation details of the child are hidden.  
   If necessary, additional code could be added before or after the forwarding call, or methods could even be removed from the public interface (if some functionality of the mixin should not be available from outside).
 
-#Support in C# #
+# Support in C# #
 Although mixins are a very useful concept, there are some practical problems when it's going to the implementation stage:  
 While the C# language has native language support for composition (I can simply create a field and let it point to an instance of another type), the language itself does not have any support for delegation, that means any forwarding code must be manually implemented.  
 It would be nice to have something language support like the following:
