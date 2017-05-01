@@ -1,4 +1,4 @@
-#General#
+# General #
 By default, mixinSharp will read all public, non static properties and methods from the mixin class and will include them in the child class. This means that a member with the same signature will be added to the childs class declaration, but the implementation of this member will simply delegate the call to the mixins reference.
 ```csharp
 public class ChildClass
@@ -13,7 +13,7 @@ public class ChildClass
 When a property or a method with the same signature is already available in the child class (or in one of its base classes), the mixins member with this signature will not be added to the child class any more.  
 That means, no code in the child class will ever be overridden or removed by a mixin.
 
-#Special cases#
+# Special cases #
 There are some special cases that can affect the generated code, but on closer consideration, these situations are quite logical.
 ## Qualified naming ##
 When the mixin code is generated, mixinSharp always tries its best to create completely valid code, this also means that all types must be correctly resolvable. If this can only be achieved by using the full qualified type name, mixinSharp will do so. Let's take the following mixin implementation:
@@ -62,7 +62,7 @@ public class Invoice
    }
 }
 ```
-##Overriding Object methods in mixins##
+## Overriding Object methods in mixins ##
 As already mentioned, whenever a method is defined in a mixin and also in its child class or one of its base classes, mixinSharp will not auto generate a forwarding method for the mixin method.  
   
 But this rule has one exception:  
