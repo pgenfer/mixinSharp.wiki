@@ -7,13 +7,13 @@ Please check out the following sections for more information:
 
 [Mixins - An Overview](https://github.com/pgenfer/mixinSharp/wiki/Mixins---An-Overview)
 
-[Tutorial] (https://github.com/pgenfer/mixinSharp/wiki/Tutorial)
+[Tutorial](https://github.com/pgenfer/mixinSharp/wiki/Tutorial)
 
-[How mixinSharp works] (https://github.com/pgenfer/mixinSharp/wiki/How-mixinSharp-works)
+[How mixinSharp works](https://github.com/pgenfer/mixinSharp/wiki/How-mixinSharp-works)
 
 [Examples](https://github.com/pgenfer/mixinSharp/wiki/Examples)
 
 [Options](https://github.com/pgenfer/mixinSharp/wiki/Options)
 
-[Further ideas] (https://github.com/pgenfer/mixinSharp/wiki/Further-ideas)
+[Further ideas](https://github.com/pgenfer/mixinSharp/wiki/Further-ideas)
 
